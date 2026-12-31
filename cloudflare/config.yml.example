@@ -1,0 +1,18 @@
+# Cloudflare Tunnel configuration (named tunnel with your own domain).
+# You manage Cloudflare; this file is only a ready-made template.
+#
+#   cloudflared tunnel login
+#   cloudflared tunnel create android-mcp
+#   cloudflared tunnel route dns android-mcp android-mcp.example.com
+#   cloudflared tunnel --config cloudflare/config.yml run android-mcp
+#
+# Replace <TUNNEL_ID> and the hostname, and fix the credentials-file path
+# (cloudflared prints it when creating the tunnel).
+
+tunnel: <TUNNEL_ID>
+credentials-file: /home/YOUR_USER/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: android-mcp.example.com
+    service: http://localhost:8000
+  - service: http_status:404
